@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echometer QRod 3.0.11.0 — Extracted Equations, Constants &amp; Reference Data</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --bg-card-2: #162032;
+    --bg-input: #0b1220;
+    --border: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
+    --accent-warn: #f59e0b;
+    --accent-purple: #a78bfa;
+    --accent-red: #f87171;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    display: flex;
+    min-height: 100vh;
+  }
+  /* Sidebar */
+  aside {
+    width: 260px;
+    flex-shrink: 0;
+    background: #0b1220;
+    border-right: 1px solid var(--border);
+    padding: 20px 14px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  aside .brand {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 4px 0;
+    letter-spacing: -0.01em;
+  }
+  aside .sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0 0 16px 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  aside nav a {
+    display: block;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.84rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  aside nav a:hover {
+    background: #1e293b;
+    color: var(--text);
+  }
+  aside nav .group {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    margin: 14px 10px 4px;
+    font-weight: 600;
+  }
+  /* Main */
+  main {
+    flex: 1;
+    max-width: 1180px;
+    padding: 28px 36px 80px;
+    min-width: 0;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  header.hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  header.hero p {
+    margin: 0 0 14px 0;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+  .chip {
+    background: #0b1220;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+  .chip strong { color: var(--text); font-weight: 600; }
+  section {
+    margin-bottom: 34px;
+    scroll-margin-top: 20px;
+  }
+  h2 {
+    font-size: 1.28rem;
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  h3 {
+    font-size: 1.02rem;
+    margin: 18px 0 8px 0;
+    color: #cbd5e1;
+  }
+  p { margin: 0 0 10px 0; color: #cbd5e1; font-size: 0.93rem; }
+  .badge {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .b-bin { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.35); }
+  .b-live { background: rgba(56,189,248,0.16); color: #38bdf8; border: 1px solid rgba(56,189,248,0.35); }
+  .b-help { background: rgba(167,139,250,0.16); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.35); }
+  .b-conc { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .card.eq {
+    background: var(--bg-card-2);
+    border-left: 3px solid var(--accent);
+  }
+  .formula {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    background: #0b1220;
+    border: 1px solid #263449;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 8px 0;
+    line-height: 1.7;
+  }
+  .formula .addr {
+    color: #64748b;
+    font-size: 0.78rem;
+    margin-left: 8px;
+  }
+  .formula .var { color: #7dd3fc; }
+  .formula .num { color: #86efac; }
+  .note {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: rgba(15,23,42,0.7);
+    border: 1px dashed #334155;
+    padding: 10px 13px;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  /* Calculators */
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  label.fld {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  label.fld input, label.fld select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 7px 9px;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    outline: none;
+  }
+  label.fld input:focus, label.fld select:focus {
+    border-color: var(--accent);
+  }
+  .outputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: #0b1220;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi .lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-family: var(--mono); font-size: 1.12rem; font-weight: 700; color: #38bdf8; margin-top: 2px; }
+  .kpi .unit { font-size: 0.72rem; color: #64748b; }
+  .kpi.ok .val { color: #4ade80; }
+  .kpi.warn .val { color: #fbbf24; }
+  .kpi.bad .val { color: #f87171; }
+  .btn-row { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  button.btn {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  button.btn:hover { border-color: var(--accent); color: var(--accent); }
+  /* Tables */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+    background: var(--bg-card);
+  }
+  th, td {
+    padding: 7px 11px;
+    border-bottom: 1px solid #263449;
+    text-align: left;
+  }
+  th {
+    background: #0b1220;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    position: sticky;
+    top: 0;
+  }
+  td.num, th.num { text-align: right; font-family: var(--mono); }
+  td.mono { font-family: var(--mono); font-size: 0.8rem; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(56,189,248,0.05); }
+  .scroll-tbl { max-height: 390px; overflow-y: auto; }
+  .search-box {
+    width: 100%;
+    max-width: 340px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 7px 11px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .svg-box {
+    background: #0b1220;
+    border: 1px solid #263449;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 12px;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    background: #0b1220;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #7dd3fc;
+  }
+  .two-col-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px 20px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+    main { padding: 20px 16px 60px; }
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="brand">QRod 3.0.11.0 Reference</div>
+  <div class="sub">Equations, binary constants, API tables &amp; interactive calculators extracted from <code>QRod.exe</code>.</div>
+  <nav>
+    <div class="group">Overview</div>
+    <a href="#overview">Binary &amp; Architecture</a>
+    <a href="#wave-model">Wave Equation &amp; Motion</a>
+    <div class="group">Equations &amp; Calculators</div>
+    <a href="#slippage">Patterson Pump Slippage</a>
+    <a href="#fluid-sg">Fluid Specific Gravity</a>
+    <a href="#sinker">Sinker Bar Calculator</a>
+    <a href="#goodman">Modified Goodman Loading</a>
+    <a href="#mechanics">Pump &amp; Rod Mechanics</a>
+    <div class="group">Tables &amp; Constants</div>
+    <a href="#rod-tables">Steel &amp; Fiberglass Rod Tables</a>
+    <a href="#api-tables">API Units, Grades &amp; Ratings</a>
+    <a href="#tubing-table">Tubing Table (52 Entries)</a>
+    <a href="#fourier">Unit Motion Fourier Coeffs</a>
+    <a href="#defaults">Defaults &amp; Validation</a>
+    <div class="group">Verification</div>
+    <a href="#examples">Live Examples &amp; Comparison</a>
+    <a href="#nomenclature">Internal Nomenclature</a>
+    <a href="#provenance">Verification Matrix &amp; Sources</a>
+  </nav>
+</aside>
+
+<main>
+  <header class="hero">
+    <h1>Echometer QRod 3.0.11.0 — Extracted Equations &amp; Data</h1>
+    <p>Comprehensive engineering reference reconstructed from the native Windows binary <code>QRod.exe</code> (PE32 x86, MFC/VC++), embedded CHM help documentation, live UI captures, and x86 disassembly.</p>
+    <div class="meta-row">
+      <span class="chip"><strong>Binary:</strong> QRod.exe (15,096,320 B)</span>
+      <span class="chip"><strong>Version:</strong> 3.0.11.0</span>
+      <span class="chip"><strong>Build:</strong> Nov 21, 2012</span>
+      <span class="chip"><strong>ImageBase:</strong> 0x00400000</span>
+      <span class="chip"><strong>Sections:</strong> .text, .rdata, .data, .rsrc, .reloc</span>
+      <span class="chip"><strong>CHM Help:</strong> 17 HTML topics</span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>1. Binary Overview &amp; Architecture <span class="badge b-bin">Binary Verified</span></h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Executable Details</h3>
+        <p>PE32 native x86 MFC/VC++ application. PDB path embedded in binary: <code>C:\Code\Echometer\QRod\QRod-Windows\QRod\bin\Release\QRod.pdb</code>.</p>
+        <p class="note" style="margin-top:8px;">Sections:<br>
+        <code>.text</code> VA <code>0x401000</code><br>
+        <code>.rdata</code> VA <code>0x60c000</code><br>
+        <code>.data</code> VA <code>0x67e000</code><br>
+        <code>.rsrc</code> VA <code>0x68f000</code></p>
+      </div>
+      <div class="card">
+        <h3>Embedded Help &amp; Tools</h3>
+        <p>Resource type <code>10</code>, ID <code>190</code> holds a 1,366,214-byte CHM help archive containing 17 HTML topics and 23 JPG images (including <code>SlippageEquation*.jpg</code>).</p>
+        <p class="note" style="margin-top:8px;">Tool menu IDs:<br>
+        Fluid SG: <code>32788</code> · Sinker Bar: <code>32794</code><br>
+        Slippage: <code>32795</code> · Settings: <code>32778</code><br>
+        Data Units: <code>32787</code> · Languages: <code>32779</code></p>
+      </div>
+      <div class="card">
+        <h3>Numerical Discretization</h3>
+        <p>Default solver settings read from live dialog and <code>.rdata</code> defaults (<code>0x63a370</code>–<code>0x63a390</code>):</p>
+        <p class="note" style="margin-top:8px;">
+        Time steps/stroke: <strong>300</strong> (range 100–500; help notes 150)<br>
+        <code>dX Maximum</code>: <strong>1,000 ft</strong> (min 100 ft)<br>
+        Min Elements: <strong>4</strong> (allowed &ge; 3)<br>
+        Target Rate Δ: <strong>5 BPD</strong> · SPM Δ: <strong>0.1</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAVE MODEL -->
+  <section id="wave-model">
+    <h2>2. Damped Wave Equation &amp; Surface Boundary <span class="badge b-conc">Conceptual / Help</span></h2>
+    <div class="card eq">
+      <p>QRod solves the 1D damped wave equation describing longitudinal motion of a sucker-rod string (author: James W. Jennings, PE):</p>
+      <div class="formula">
+        ∂²u/∂t² = a² · ∂²u/∂x² − c · ∂u/∂t &nbsp;&nbsp; (a = √(E/ρ), &nbsp;c = π·a·ν / (2·L) &nbsp;or damping ∝ DampingFactor · v)
+      </div>
+      <ul>
+        <li><strong>Surface boundary condition (x = 0):</strong> Polished-rod position approximated by a Fourier series for each API pumping unit geometry (<code>CWConv</code>, <code>CCWConv</code>, <code>MarkII</code>, <code>AirBal</code>), scaled by Surface Stroke Length <em>S</em>.</li>
+        <li><strong>Downhole boundary condition (x = L):</strong> Nonlinear pump card load cycling between standing valve open (carrying fluid load <em>F<sub>o</sub></em>) and traveling valve open (zero fluid load), accounting for tubing stretch slope <em>K<sub>t</sub></em> when unanchored.</li>
+        <li><strong>Friction / Damping:</strong> Instantaneous damping force is proportional to <code>DampingFactor × instantaneous rod velocity</code>. Typical range <code>0.05</code>–<code>0.50</code>; normal <code>0.10</code>–<code>0.15</code>.</li>
+        <li><strong>Target Rate iteration:</strong> When Target Rate mode is selected, QRod iterates SPM until the calculated surface rate matches the target rate within <strong>1%</strong>.</li>
+      </ul>
+      <div class="note"><strong>Note:</strong> Exact finite-difference stencil indices inside the main wave solver loop (<code>0x467a50</code>–<code>0x46a380</code>) are not transcribed line-by-line here; the PDE form, boundary conditions, and discretization parameters come directly from the embedded help and binary constants.</div>
+    </div>
+  </section>
+
+  <!-- PATTERSON SLIPPAGE -->
+  <section id="slippage">
+    <h2>3. Patterson Pump Slippage Equation <span class="badge b-bin">Binary Verified 0x46dba0</span></h2>
+    <div class="card eq">
+      <div class="formula">
+        <span class="var">Gradient</span> = <span class="var">SG</span> × <span class="num">0.433333</span> <span class="addr">[0x644700] (psi/ft)</span><br>
+        <span class="var">ΔP</span> = <span class="var">Gradient</span> × <span class="var">Depth</span> + <span class="var">P<sub>tbg</sub></span> − <span class="var">P<sub>intake</sub></span> <span class="addr">(psi)</span><br>
+        <span class="var">Slippage</span> = [(<span class="num">0.14</span> × <span class="var">SPM</span>) + <span class="num">1</span>] × <span class="num">453</span> × <span class="var">D</span> × <span class="var">ΔP</span> × <span class="var">C</span><sup><span class="num">1.52</span></sup> / (<span class="var">L</span> × <span class="var">μ</span>) <span class="addr">[0x644710, 0x63a398, 0x644708, 0x644718] (BBL/D)</span><br>
+        <span class="var">Slippage%</span> = (<span class="var">Slippage</span> / <span class="var">Q<sub>disp</sub></span>) × <span class="num">100</span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="var">VolEff%</span> = <span class="num">100</span> − <span class="var">Slippage%</span>
+      </div>
+      <p style="font-size:0.84rem;color:var(--text-muted);">Recommended slippage for plunger lubrication: <strong>2% to 5%</strong> of pump displacement. Reference: Patterson, Chambliss, Rowlan, Curfew (SWPSC 2007).</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Interactive Patterson Slippage Calculator</h3>
+      <div class="calc-grid">
+        <div>
+          <div class="inputs">
+            <label class="fld">Pump Diameter D (in)<input type="number" id="sl-D" value="1.500" step="0.125"></label>
+            <label class="fld">Pump Depth (ft)<input type="number" id="sl-H" value="5000" step="100"></label>
+            <label class="fld">Tubing Press. (psi)<input type="number" id="sl-Pt" value="80" step="5"></label>
+            <label class="fld">Intake Press. (psi)<input type="number" id="sl-Pi" value="50" step="5"></label>
+            <label class="fld">Stroke Rate (SPM)<input type="number" id="sl-SPM" value="8.3" step="0.1"></label>
+            <label class="fld">Pump Disp. (BBL/D)<input type="number" id="sl-Q" value="180.37" step="1"></label>
+            <label class="fld">Fluid SG<input type="number" id="sl-SG" value="1.00" step="0.01"></label>
+            <label class="fld">Clearance C (in)<input type="number" id="sl-C" value="0.006" step="0.001"></label>
+            <label class="fld">Viscosity μ (cP)<input type="number" id="sl-mu" value="0.76" step="0.05"></label>
+            <label class="fld">Plunger Length L (in)<input type="number" id="sl-L" value="48" step="6"></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="resetSlip()">Reset QRod Default</button>
+            <span style="font-size:0.78rem;color:var(--text-muted);align-self:center;">Matches live <code>dlg_slip.png</code> (note: live UI clips leading digits of ΔP &amp; gradient)</span>
+          </div>
+        </div>
+        <div>
+          <div class="outputs">
+            <div class="kpi"><div class="lbl">Slippage Rate</div><div class="val" id="sl-out-slip">—</div><div class="unit">BBL/D</div></div>
+            <div class="kpi ok"><div class="lbl">Volumetric Eff.</div><div class="val" id="sl-out-eff">—</div><div class="unit">%</div></div>
+            <div class="kpi"><div class="lbl">Slippage %</div><div class="val" id="sl-out-pct">—</div><div class="unit">% of disp.</div></div>
+            <div class="kpi"><div class="lbl">Press. Diff (ΔP)</div><div class="val" id="sl-out-dp">—</div><div class="unit">psi</div></div>
+            <div class="kpi"><div class="lbl">Fluid Gradient</div><div class="val" id="sl-out-grad">—</div><div class="unit">psi/ft</div></div>
+          </div>
+          <div class="svg-box">
+            <svg id="sl-chart" viewBox="0 0 420 155" width="100%" height="155" aria-label="Slippage vs Clearance"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUID SG -->
+  <section id="fluid-sg">
+    <h2>4. Fluid Specific Gravity Calculator <span class="badge b-bin">Binary Verified 0x40c339 / 0x40c78c</span></h2>
+    <div class="card eq">
+      <div class="formula">
+        <span class="var">SG<sub>oil</sub></span> = <span class="num">141.5</span> / (<span class="num">131.5</span> + <span class="var">API</span>) <span class="addr">[0x644670, 0x644678]</span><br>
+        <span class="var">SG<sub>fluid</sub></span> = <span class="var">SG<sub>oil</sub></span> × (1 − <span class="var">WC</span> / <span class="num">100</span>) + <span class="var">SG<sub>water</sub></span> × (<span class="var">WC</span> / <span class="num">100</span>) <span class="addr">[0x63a3d0 = 100]</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="calc-grid">
+        <div class="inputs">
+          <label class="fld">Oil Gravity (°API)<input type="number" id="sg-api" value="30.0" step="0.5"></label>
+          <label class="fld">Water Cut (%)<input type="number" id="sg-wc" value="89" min="0" max="100" step="1"></label>
+          <label class="fld">Water SG<input type="number" id="sg-wsg" value="0.9999" step="0.005"></label>
+        </div>
+        <div class="outputs">
+          <div class="kpi"><div class="lbl">Oil SG</div><div class="val" id="sg-out-oil">—</div><div class="unit">Sp.Gr.H2O</div></div>
+          <div class="kpi ok"><div class="lbl">Mixed Fluid SG</div><div class="val" id="sg-out-mix">—</div><div class="unit">Sp.Gr.H2O</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINKER BAR -->
+  <section id="sinker">
+    <h2>5. Sinker Bar Calculator <span class="badge b-bin">Binary Verified 0x46dc10 / 0x46dce0</span></h2>
+    <div class="card eq">
+      <div class="formula">
+        <strong>Sinker Bar Factor <em>f</em>(D):</strong><br>
+        &nbsp;&nbsp;if D &le; <span class="num">2.0</span> in: &nbsp;<span class="var">f</span> = <span class="num">0.2575</span>·D + <span class="num">0.0284</span> <span class="addr">[0x644ab8, 0x644ab0]</span><br>
+        &nbsp;&nbsp;if D &gt; <span class="num">2.0</span> in: &nbsp;<span class="var">f</span> = <span class="num">0.1016</span>·D³ − <span class="num">0.5698</span>·D² + <span class="num">1.2631</span>·D − <span class="num">0.5277</span> <span class="addr">[0x644aa8..0x644a90, func 0x46dce0]</span><br>
+        <span class="var">W<sub>req</sub></span> = <span class="var">f</span> × <span class="var">Depth</span> × <span class="var">SG</span> × <span class="num">0.433333</span> <span class="addr">[0x644700] (lb)</span><br>
+        <span class="var">w<sub>buoy</sub></span> = <span class="num">2.6711</span> × <span class="var">d</span>² × (1 − <span class="num">0.127</span> × <span class="var">SG</span>) <span class="addr">[0x644a80, 0x644a88] (lb/ft)</span><br>
+        <span class="var">L<sub>req</sub></span> = <span class="var">W<sub>req</sub></span> / <span class="var">w<sub>buoy</sub></span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="var">L<sub>rec</sub></span> = <span class="num">25</span> × ceil(<span class="var">L<sub>req</sub></span> / <span class="num">25</span>) &nbsp;&nbsp;|&nbsp;&nbsp; <span class="var">W<sub>rec</sub></span> = <span class="var">L<sub>rec</sub></span> × <span class="var">w<sub>buoy</sub></span> <span class="addr">[0x6446f8 = 25]</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="calc-grid">
+        <div>
+          <div class="inputs">
+            <label class="fld">Pump Diameter D (in)<input type="number" id="sk-D" value="1.500" step="0.25"></label>
+            <label class="fld">Pump Depth (ft)<input type="number" id="sk-H" value="5000" step="250"></label>
+            <label class="fld">Fluid SG<input type="number" id="sk-SG" value="1.00" step="0.05"></label>
+            <label class="fld">Sinker Bar Dia d (in)<input type="number" id="sk-d" value="1.500" step="0.125"></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="resetSinker()">Reset QRod Default</button>
+            <span style="font-size:0.78rem;color:var(--text-muted);align-self:center;">Matches <code>dlg_sinker.png</code>: 0.41465, 898.4 lb, 171 ft, 918.2 lb, 175 ft</span>
+          </div>
+        </div>
+        <div class="outputs">
+          <div class="kpi"><div class="lbl">Sinker Bar Factor</div><div class="val" id="sk-out-f">—</div><div class="unit">dim.</div></div>
+          <div class="kpi"><div class="lbl">Required Weight</div><div class="val" id="sk-out-wr">—</div><div class="unit">lb</div></div>
+          <div class="kpi"><div class="lbl">Required Length</div><div class="val" id="sk-out-lr">—</div><div class="unit">ft</div></div>
+          <div class="kpi ok"><div class="lbl">Rec. Weight</div><div class="val" id="sk-out-wc">—</div><div class="unit">lb</div></div>
+          <div class="kpi ok"><div class="lbl">Rec. Length</div><div class="val" id="sk-out-lc">—</div><div class="unit">ft (25 ft mult)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOODMAN LOADING -->
+  <section id="goodman">
+    <h2>6. Modified Goodman Rod Loading <span class="badge b-bin">Binary Verified 0x46aca0</span></h2>
+    <div class="card eq">
+      <div class="formula">
+        <strong>Steel Rods (Service Factor = 1.0):</strong><br>
+        &nbsp;&nbsp;Grades K (T = <span class="num">85,000</span> psi), C (T = <span class="num">90,000</span> psi), D (T = <span class="num">115,000</span> psi): <span class="addr">[0x46addf..0x46ae05]</span><br>
+        &nbsp;&nbsp;<span class="var">σ<sub>allow</sub></span> = <span class="num">0.25</span> × <span class="var">T</span> + <span class="num">0.5625</span> × <span class="var">σ<sub>min</sub></span> <span class="addr">[0x644cf0 = 0.25, 0x645068 = 9/16]</span><br>
+        &nbsp;&nbsp;Grade E: &nbsp;<span class="var">σ<sub>allow</sub></span> = <span class="num">50,000</span> psi (constant) <span class="addr">[0x645070]</span><br>
+        <strong>Fiberglass Rods (rodType == 1):</strong><br>
+        &nbsp;&nbsp;<span class="var">σ<sub>allow,FG</sub></span> = <span class="num">3145</span> × <span class="var">σ<sub>min</sub></span><sup><span class="num">0.234</span></sup> &nbsp;&nbsp;(requires σ<sub>min</sub> &ge; 100 psi) <span class="addr">[0x645078, 0x645080, 0x63a3d0]</span><br>
+        <strong>Loading %:</strong> &nbsp;<span class="var">Loading%</span> = (<span class="var">σ<sub>max</sub></span> / <span class="var">σ<sub>allow</sub></span>) × <span class="num">100</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;">Interactive Goodman Loading Calculator</h3>
+      <div class="calc-grid">
+        <div>
+          <div class="inputs">
+            <label class="fld">Rod Material / Grade
+              <select id="gm-grade">
+                <option value="K">Steel — Grade K (85 ksi)</option>
+                <option value="C">Steel — Grade C (90 ksi)</option>
+                <option value="D" selected>Steel — Grade D (115 ksi)</option>
+                <option value="E">Steel — Grade E (50 ksi allow)</option>
+                <option value="FG">Fiberglass</option>
+              </select>
+            </label>
+            <label class="fld">Max Stress σ<sub>max</sub> (psi)<input type="number" id="gm-smax" value="24735" step="100"></label>
+            <label class="fld">Min Stress σ<sub>min</sub> (psi)<input type="number" id="gm-smin" value="9675" step="100"></label>
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="presetGoodman('steel76')">Default 76 D Steel (72.3%)</button>
+            <button class="btn" onclick="presetGoodman('fg')">Default Fiberglass (55.6%)</button>
+            <button class="btn" onclick="presetGoodman('steel66')">66 D Test Case (86.0%)</button>
+          </div>
+        </div>
+        <div class="outputs">
+          <div class="kpi"><div class="lbl">Allowable Stress</div><div class="val" id="gm-out-allow">—</div><div class="unit">psi</div></div>
+          <div class="kpi" id="gm-kpi-load"><div class="lbl">Goodman Loading</div><div class="val" id="gm-out-load">—</div><div class="unit">% (SF = 1.0)</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MECHANICS -->
+  <section id="mechanics">
+    <h2>7. Pump, Rod &amp; Tubing Mechanics <span class="badge b-live">Live UI &amp; Help Verified</span></h2>
+    <div class="card eq">
+      <div class="formula">
+        <span class="var">A<sub>p</sub></span> = (π / 4) × <span class="var">D</span>² <span class="addr">(in²)</span><br>
+        <span class="var">Q<sub>100</sub></span> = <span class="num">0.1484</span> × <span class="var">A<sub>p</sub></span> × <span class="var">S<sub>p</sub></span> × <span class="var">SPM</span> <span class="addr">[0x6447f0 = 0.1484; exact 1440/9702 = 0.148423] (BBL/D)</span><br>
+        <span class="var">Q<sub>eff</sub></span> = <span class="var">Q<sub>100</sub></span> × (<span class="var">PumpEff%</span> / 100)<br>
+        <span class="var">F<sub>o</sub></span> = (<span class="var">P<sub>dis</sub></span> − <span class="var">P<sub>intk</sub></span>) × <span class="var">A<sub>p</sub></span> <span class="addr">(lb) — fluid load on plunger</span><br>
+        <span class="var">1/K<sub>r</sub></span> = Σ (12·L<sub>i</sub>) / (E<sub>i</sub>·A<sub>i</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; <span class="var">Δ<sub>s</sub></span> = <span class="var">F<sub>o</sub></span> / <span class="var">K<sub>r</sub></span> &nbsp;&nbsp;|&nbsp;&nbsp; <span class="var">Fo/(S·Kr)</span> = <span class="var">Δ<sub>s</sub></span> / <span class="var">S</span><br>
+        <span class="var">S<sub>p</sub></span> = <span class="var">S</span> − <span class="var">F<sub>o</sub>/K<sub>r</sub></span> − <span class="var">F<sub>o</sub>/K<sub>t</sub></span> + <span class="var">Overtravel</span> <span class="addr">(anchored tubing: F<sub>o</sub>/K<sub>t</sub> = 0)</span><br>
+        <span class="var">TVLOAD</span> = <span class="var">SVLOAD</span> + <span class="var">F<sub>o</sub></span> <span class="addr">(SVLOAD = buoyed rod weight W<sub>rf</sub>)</span>
+      </div>
+      <p class="note">Steel modulus constant <code>E = 29,600,000 psi</code> appears in <code>.rdata</code> at <code>0x6450c8</code>; empirical fit against live <code>K<sub>r</sub></code> outputs for 100% steel strings (e.g. 66→226, 77→308, 88→403, 99→509 lb/in) corresponds to an effective modulus ≈ <code>30.75×10⁶ psi</code> (or coupling-adjusted stiffness).</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">Interactive Pump &amp; Static Mechanics Estimator</h3>
+      <div class="calc-grid">
+        <div class="inputs">
+          <label class="fld">Plunger Dia D (in)<input type="number" id="mc-D" value="1.500" step="0.125"></label>
+          <label class="fld">Surface Stroke S (in)<input type="number" id="mc-S" value="100" step="2"></label>
+          <label class="fld">Pump Stroke S<sub>p</sub> (in)<input type="number" id="mc-Sp" value="82.87" step="0.5"></label>
+          <label class="fld">SPM<input type="number" id="mc-SPM" value="8.3" step="0.1"></label>
+          <label class="fld">Pump Eff. (%)<input type="number" id="mc-eff" value="95" step="1"></label>
+          <label class="fld">Fluid Load F<sub>o</sub> (lb)<input type="number" id="mc-Fo" value="3878.9" step="50"></label>
+          <label class="fld">Rod Spring K<sub>r</sub> (lb/in)<input type="number" id="mc-Kr" value="249" step="5"></label>
+          <label class="fld">Tubing K<sub>t</sub> (lb/in)<input type="number" id="mc-Kt" value="894" step="10"></label>
+          <label class="fld">SVLOAD (lb)<input type="number" id="mc-SV" value="8098" step="50"></label>
+        </div>
+        <div class="outputs">
+          <div class="kpi"><div class="lbl">Plunger Area A<sub>p</sub></div><div class="val" id="mc-out-Ap">—</div><div class="unit">in²</div></div>
+          <div class="kpi"><div class="lbl">Rate @ 100%</div><div class="val" id="mc-out-Q100">—</div><div class="unit">BBL/D</div></div>
+          <div class="kpi ok"><div class="lbl">Rate @ Eff%</div><div class="val" id="mc-out-Qeff">—</div><div class="unit">BBL/D</div></div>
+          <div class="kpi"><div class="lbl">Static Stretch</div><div class="val" id="mc-out-ds">—</div><div class="unit">in</div></div>
+          <div class="kpi"><div class="lbl">Fo / (S·Kr)</div><div class="val" id="mc-out-frac">—</div><div class="unit">fraction</div></div>
+          <div class="kpi"><div class="lbl">Tubing Stretch</div><div class="val" id="mc-out-dt">—</div><div class="unit">in</div></div>
+          <div class="kpi"><div class="lbl">TVLOAD</div><div class="val" id="mc-out-TV">—</div><div class="unit">lb</div></div>
+          <div class="kpi"><div class="lbl">Implied Overtravel</div><div class="val" id="mc-out-ot">—</div><div class="unit">in</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROD TABLES -->
+  <section id="rod-tables">
+    <h2>8. Steel &amp; Fiberglass Rod Tables <span class="badge b-bin">Binary Verified 0x644e30–0x644f28</span></h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0;">Steel Rod Areas &amp; Weights (10 sizes)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Dia (in)</th><th class="num">Area (in²)</th><th class="num">Weight (lb/ft)</th><th>VA Refs</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">0.625</td><td class="num">0.3068</td><td class="num">1.135</td><td class="mono">0x6450d8 / 0x6450e0</td></tr>
+              <tr><td class="mono">0.750</td><td class="num">0.4418</td><td class="num">1.634</td><td class="mono">0x644e70 / 0x644ea8</td></tr>
+              <tr><td class="mono">0.875</td><td class="num">0.6013</td><td class="num">2.224</td><td class="mono">0x644e68 / 0x644ea0</td></tr>
+              <tr><td class="mono">1.000</td><td class="num">0.7854</td><td class="num">2.904</td><td class="mono">0x644e60 / 0x644e98</td></tr>
+              <tr><td class="mono">1.125</td><td class="num">0.9940</td><td class="num">3.676</td><td class="mono">0x644e58 / 0x644e90</td></tr>
+              <tr><td class="mono">1.250</td><td class="num">1.2270</td><td class="num">4.538</td><td class="mono">0x644e50 / 0x644e88</td></tr>
+              <tr><td class="mono">1.375</td><td class="num">1.4849</td><td class="num">5.000</td><td class="mono">0x644e48 / 0x63a370</td></tr>
+              <tr><td class="mono">1.500</td><td class="num">1.7672</td><td class="num">6.000</td><td class="mono">0x644e40 / 0x644e80</td></tr>
+              <tr><td class="mono">1.625</td><td class="num">2.0739</td><td class="num">7.000</td><td class="mono">0x644e38 / 0x644928</td></tr>
+              <tr><td class="mono">1.750</td><td class="num">2.4053</td><td class="num">8.200</td><td class="mono">0x644e30 / 0x644e78</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Fiberglass Rod Areas &amp; Weights (8 sizes)</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Dia (in)</th><th class="num">Area (in²)</th><th class="num">Weight (lb/ft)</th><th>VA Refs</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">0.500</td><td class="num">0.196349</td><td class="num">0.20028</td><td class="mono">0x644ee8 / 0x644f28</td></tr>
+              <tr><td class="mono">0.625</td><td class="num">0.306796</td><td class="num">0.31293</td><td class="mono">0x644ee0 / 0x644f20</td></tr>
+              <tr><td class="mono">0.750</td><td class="num">0.430100</td><td class="num">0.48310</td><td class="mono">0x644ed8 / 0x644f18</td></tr>
+              <tr><td class="mono">0.875</td><td class="num">0.587700</td><td class="num">0.61080</td><td class="mono">0x644ed0 / 0x644f10</td></tr>
+              <tr><td class="mono">1.000</td><td class="num">0.769800</td><td class="num">0.81680</td><td class="mono">0x644ec8 / 0x644f08</td></tr>
+              <tr><td class="mono">1.200</td><td class="num">1.084300</td><td class="num">1.18460</td><td class="mono">0x644ec0 / 0x644f00</td></tr>
+              <tr><td class="mono">1.250</td><td class="num">1.207600</td><td class="num">1.28790</td><td class="mono">0x644eb8 / 0x644ef8</td></tr>
+              <tr><td class="mono">1.500</td><td class="num">1.685600</td><td class="num">1.90500</td><td class="mono">0x644eb0 / 0x644ef0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Note: Default fiberglass 1.000" area = <code>0.7698 in²</code> matches live <code>main_fg.png</code>: Max Load <code>8,917 lb / 0.7698 = 11,583.5 psi</code> (UI: <code>11,583 psi</code>), Min Load <code>2,487 lb / 0.7698 = 3,230.7 psi</code> (UI: <code>3,230 psi</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- API TABLES -->
+  <section id="api-tables">
+    <h2>9. API Pumping Unit, Rating &amp; Selection Tables <span class="badge b-bin">Binary + Live UI Verified</span></h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0;">API Gearbox Torque Ratings (11) — <code>0x644720</code></h3>
+        <div class="formula" style="font-size:0.86rem;">40,000 · 57,000 · 80,000 · 114,000 · 160,000 · 228,000 · 320,000 · 456,000 · 640,000 · 912,000 · 1,280,000 <span class="addr">(in-lb; Kin-lb = val/1000)</span></div>
+        <h3>API Beam / PPRL Ratings (15) — <code>0x644778</code></h3>
+        <div class="formula" style="font-size:0.86rem;">7,600 · 8,900 · 9,500 · 10,900 · 11,900 · 13,300 · 14,300 · 17,300 · 20,000 · 21,300 · 25,600 · 30,500 · 36,500 · 42,700 · 47,000 <span class="addr">(lb)</span></div>
+        <p style="font-size:0.82rem;color:var(--text-muted);">API unit designation format: <code>(Torque/1000)−(Beam/100)−Stroke</code>, e.g., <code>320-173-100</code>, <code>228-119-100</code>. Selected via lookup functions <code>0x46aff0</code> (torque) and <code>0x46af00</code> (beam).</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Main Window Dropdown Options</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Control</th><th>Values</th><th>Default</th></tr></thead>
+            <tbody>
+              <tr><td>Unit Type</td><td class="mono">CWConv, CCWConv, MarkII, AirBal</td><td class="mono">CWConv</td></tr>
+              <tr><td>Pump Depth (ft)</td><td class="mono">1,000 … 13,000 (step 1,000)</td><td class="mono">5,000</td></tr>
+              <tr><td>Stroke Length (in)</td><td class="mono">48, 54, 64, 74, 86, 100, 120, 144, 168, 192, 216, 240</td><td class="mono">100.00</td></tr>
+              <tr><td>Pump Diameter (in)</td><td class="mono">0.875, 1.060, 1.250, 1.500, 1.750, 1.780, 2.000, 2.250, 2.500, 2.750, 3.750, 4.750</td><td class="mono">1.500</td></tr>
+              <tr><td>API Rod Numbers</td><td class="mono">55, 65, 66, 75, 76, 77, 86, 87, 88, 97, 98, 99, 108, 109</td><td class="mono">76</td></tr>
+              <tr><td>API Rod Grades</td><td class="mono">K, C, D, E</td><td class="mono">D</td></tr>
+              <tr><td>FG Sizes (in)</td><td class="mono">0.500, 0.625, 0.750, 0.875, 1.000, 1.200, 1.250, 1.500</td><td class="mono">1.000</td></tr>
+              <tr><td>Steel Sizes (in)</td><td class="mono">0.750, 0.875, 1.000, 1.125, 1.250, 1.375, 1.500, 1.625, 1.750</td><td class="mono">0.750</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TUBING TABLE -->
+  <section id="tubing-table">
+    <h2>10. Complete Tubing Table (52 Entries) <span class="badge b-bin">Binary Verified 0x63a470</span></h2>
+    <div class="card">
+      <input type="text" class="search-box" id="tbg-search" placeholder="Filter by OD, weight, or ID (e.g. 2.875 or 6.40)…" oninput="filterTubing()">
+      <div class="tbl-wrap scroll-tbl">
+        <table id="tbg-tbl">
+          <thead><tr><th class="num">#</th><th class="num">OD (in)</th><th class="num">Weight (lb/ft)</th><th class="num">ID (in)</th><th class="num">Steel Area (in²)</th><th>Display Label</th></tr></thead>
+          <tbody id="tbg-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOURIER COEFFS -->
+  <section id="fourier">
+    <h2>11. Surface Unit Motion Fourier Coefficients <span class="badge b-bin">Binary Block 0x644f30–0x645060</span></h2>
+    <div class="card">
+      <p>Embedded double-precision coefficient arrays used by the surface unit kinematics model (referenced from <code>0x465fd5</code>). The exact index-to-unit mapping (<code>CWConv</code>, <code>CCWConv</code>, <code>MarkII</code>, <code>AirBal</code>) is preserved verbatim from <code>.rdata</code>:</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Address Range</th><th>6-Double / 3-Double Block Values</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">0x644f30–0x644f40</td><td class="mono">0.4667592, 0.5314016, 0.4824728</td></tr>
+            <tr><td class="mono">0x644f48–0x644f70</td><td class="mono">0.001207, 2.67e-05, -0.002989, 0.0090159, 0.0528955, -0.4954488</td></tr>
+            <tr><td class="mono">0x644f78–0x644fa0</td><td class="mono">-7e-05, -0.000832, 0.0014288, 0.0071585, 0.0630766, 0.4973054</td></tr>
+            <tr><td class="mono">0x644fa8–0x644fd0</td><td class="mono">-1.2e-05, 6.69e-05, 0.0003651, -0.006032, 0.0346735, -0.498003</td></tr>
+            <tr><td class="mono">0x644fd8–0x645000</td><td class="mono">4.52e-05, -0.000621, 0.0007834, 0.0127199, -0.066165, 0.0532208</td></tr>
+            <tr><td class="mono">0x645008–0x645030</td><td class="mono">-0.000123, -0.000555, -0.002505, -0.017086, 0.012368, 0.0078489</td></tr>
+            <tr><td class="mono">0x645038–0x645060</td><td class="mono">1.62e-05, -0.000207, 0.0006587, -0.006759, -0.000813, 0.0071059</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEFAULTS & VALIDATION -->
+  <section id="defaults">
+    <h2>12. Defaults &amp; Validation Ranges <span class="badge b-bin">Binary + Help Verified</span></h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin-top:0;"><code>.rdata</code> Defaults (<code>0x63a370</code>–<code>0x63a468</code>)</h3>
+        <div class="tbl-wrap scroll-tbl">
+          <table>
+            <thead><tr><th>VA</th><th class="num">Value</th><th>Parameter</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">0x63a370</td><td class="num">5</td><td>Target Rate Increment (BPD)</td></tr>
+              <tr><td class="mono">0x63a378</td><td class="num">0.1</td><td>SPM Increment</td></tr>
+              <tr><td class="mono">0x63a380</td><td class="num">300</td><td>Time Steps / Stroke</td></tr>
+              <tr><td class="mono">0x63a388</td><td class="num">1000</td><td>dX Maximum (ft)</td></tr>
+              <tr><td class="mono">0x63a390</td><td class="num">0</td><td>Default Sinker Bar Weight (lb)</td></tr>
+              <tr><td class="mono">0x63a398</td><td class="num">1</td><td>Patterson add constant / default SG</td></tr>
+              <tr><td class="mono">0x63a3a0</td><td class="num">80</td><td>Tubing Pressure (psi)</td></tr>
+              <tr><td class="mono">0x63a3a8</td><td class="num">45</td><td>Casing Pressure (psi)</td></tr>
+              <tr><td class="mono">0x63a3b0</td><td class="num">0.1</td><td>Damping Factor</td></tr>
+              <tr><td class="mono">0x63a3b8</td><td class="num">95</td><td>Surface Unit Efficiency (%)</td></tr>
+              <tr><td class="mono">0x63a3c0</td><td class="num">95</td><td>Pump Volumetric Efficiency (%)</td></tr>
+              <tr><td class="mono">0x63a3c8</td><td class="num">5000</td><td>Pump Depth (ft)</td></tr>
+              <tr><td class="mono">0x63a3d0</td><td class="num">100</td><td>Surface Stroke Length (in) / % scale</td></tr>
+              <tr><td class="mono">0x63a3d8</td><td class="num">1.5</td><td>Pump Diameter (in)</td></tr>
+              <tr><td class="mono">0x63a3e0</td><td class="num">2.875</td><td>Tubing OD (in)</td></tr>
+              <tr><td class="mono">0x63a3e8</td><td class="num">8.7</td><td>Default Tubing Weight lookup (lb/ft)</td></tr>
+              <tr><td class="mono">0x63a3f0</td><td class="num">2.259</td><td>Default Tubing ID lookup (in)</td></tr>
+              <tr><td class="mono">0x63a400</td><td class="num">0.75</td><td>Default Steel Rod Size (in)</td></tr>
+              <tr><td class="mono">0x63a408</td><td class="num">40</td><td>Percent Fiberglass (%)</td></tr>
+              <tr><td class="mono">0x63a410</td><td class="num">50</td><td>Pump Intake Pressure (psi)</td></tr>
+              <tr><td class="mono">0x63a418</td><td class="num">1000</td><td>Reservoir Pressure (psi)</td></tr>
+              <tr><td class="mono">0x63a420</td><td class="num">0.2</td><td>Productivity Index (STB/D/psi)</td></tr>
+              <tr><td class="mono">0x63a428</td><td class="num">8.3</td><td>Stroke Rate (SPM)</td></tr>
+              <tr><td class="mono">0x63a430</td><td class="num">171</td><td>Target Rate (BBL/D)</td></tr>
+              <tr><td class="mono">0x63a438</td><td class="num">30</td><td>Oil Gravity (°API)</td></tr>
+              <tr><td class="mono">0x63a440</td><td class="num">89</td><td>Water Cut (%)</td></tr>
+              <tr><td class="mono">0x63a448</td><td class="num">0.9999</td><td>Water Specific Gravity</td></tr>
+              <tr><td class="mono">0x63a450</td><td class="num">1.5</td><td>Sinker Bar Diameter (in)</td></tr>
+              <tr><td class="mono">0x63a458</td><td class="num">0.006</td><td>Clearance C (in)</td></tr>
+              <tr><td class="mono">0x63a460</td><td class="num">0.76</td><td>Fluid Viscosity μ (cP)</td></tr>
+              <tr><td class="mono">0x63a468</td><td class="num">48</td><td>Plunger Length L (in)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Validation Ranges &amp; Warnings</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Parameter</th><th>Allowed Range / Rule</th></tr></thead>
+            <tbody>
+              <tr><td>Target Rate</td><td class="mono">0.01 – 10,000 BPD</td></tr>
+              <tr><td>Pump Depth</td><td class="mono">100 – 20,000 ft</td></tr>
+              <tr><td>Surface Stroke Length</td><td class="mono">1 – 500 in (standard API list in dropdown)</td></tr>
+              <tr><td>Stroke Rate (SPM)</td><td class="mono">&ge; 0.5 SPM</td></tr>
+              <tr><td>Time Steps</td><td class="mono">100 – 500</td></tr>
+              <tr><td>dX Maximum</td><td class="mono">&ge; 100 ft</td></tr>
+              <tr><td>Minimum Elements</td><td class="mono">&ge; 3 (live UI default: 4)</td></tr>
+              <tr><td>Sinker Bar Weight</td><td class="mono">0 to depth-dependent max</td></tr>
+              <tr><td>Casing Pressure</td><td class="mono">&le; Pump Intake Pressure</td></tr>
+              <tr><td>MPRL Warning</td><td class="mono">Warns if &lt; 200 lb or negative</td></tr>
+              <tr><td>Target Rate Convergence</td><td class="mono">Within 1% of target rate</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section id="examples">
+    <h2>13. Live v3.0.11.0 Calculated Examples <span class="badge b-live">Live UI Verified</span></h2>
+    <div class="card">
+      <p>Defaults: <code>CWConv</code>, <code>5,000 ft</code>, <code>S=100 in</code>, <code>D=1.500 in</code>, <code>2.875" (6.40 lb/ft) 2.441" ID</code> unanchored, <code>8.30 SPM</code>, <code>SG=1.00</code>, <code>P<sub>tbg</sub>=80 psi</code>, <code>P<sub>intk</sub>=50 psi</code>, <code>damping=0.10</code>, <code>unit eff=95%</code>, <code>pump eff=95%</code>.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th class="num">Default Steel (API 76 D)</th><th class="num">Default Fiberglass (1.0", 40% / 0.75" steel)</th></tr></thead>
+          <tbody>
+            <tr><td>Rate (100% vol. eff.)</td><td class="num">180.4 BBL/D</td><td class="num">164.3 BBL/D</td></tr>
+            <tr><td>Rate (95% vol. eff.)</td><td class="num">171.3 BBL/D</td><td class="num">156.1 BBL/D</td></tr>
+            <tr><td>Rod Taper</td><td class="num">34.0%, 66.0%</td><td class="num">40.0%, 60.0%</td></tr>
+            <tr><td>Top Steel Rod Loading</td><td class="num">72.3%</td><td class="num">64.7%</td></tr>
+            <tr><td>Min API Unit Rating</td><td class="num">320-173-100</td><td class="num">228-119-100</td></tr>
+            <tr><td>Min NEMA D Motor</td><td class="num">15.81 HP</td><td class="num">12.51 HP</td></tr>
+            <tr><td>Polished Rod Power</td><td class="num">8.54 HP</td><td class="num">7.43 HP</td></tr>
+            <tr><td>TVLOAD / SVLOAD</td><td class="num">11,977 / 8,098 lb</td><td class="num">9,174 / 5,295 lb</td></tr>
+            <tr><td>PPRL / MPRL</td><td class="num">14,873.4 / 5,817.4 lb</td><td class="num">11,245.5 / 3,504.2 lb</td></tr>
+            <tr><td>Fluid Load F<sub>o</sub></td><td class="num">3,878.9 lb</td><td class="num">3,878.9 lb</td></tr>
+            <tr><td>Pump Stroke / Static Stretch</td><td class="num">82.87 / 15.59 in</td><td class="num">75.47 / 27.07 in</td></tr>
+            <tr><td>Overtravel / Fo/(S·Kr)</td><td class="num">2.79 in / 0.156</td><td class="num">6.88 in / 0.271</td></tr>
+            <tr><td>K<sub>r</sub> / K<sub>t</sub></td><td class="num">249 / 894 lb/in</td><td class="num">143 / 894 lb/in</td></tr>
+            <tr><td>Peak Gearbox Torque</td><td class="num">291 Kin-lb</td><td class="num">221 Kin-lb</td></tr>
+            <tr><td>CB Moment / CB Effect</td><td class="num">621 Kin-lb / 10,154.2 lb</td><td class="num">422 Kin-lb / 7,350.9 lb</td></tr>
+            <tr><td>FG Max / Min Load</td><td class="num">—</td><td class="num">8,917 / 2,487 lb</td></tr>
+            <tr><td>FG Max / Min Stress</td><td class="num">—</td><td class="num">11,583 / 3,230 psi</td></tr>
+            <tr><td>FG Goodman Loading</td><td class="num">—</td><td class="num">55.6% (report: 56%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><strong>Version note:</strong> Legacy CHM help examples (<code>Results.htm</code>, <code>Example_Calculations.htm</code>) cite older values (e.g., default steel at 8.6 SPM → 182 BPD, PPRL 12,200 lb, torque 309 Kin-lb). Live QRod 3.0.11.0 outputs above supersede them.</p>
+    </div>
+  </section>
+
+  <!-- NOMENCLATURE -->
+  <section id="nomenclature">
+    <h2>14. Extracted Internal Field &amp; Data Object Names <span class="badge b-bin">Strings Extracted</span></h2>
+    <div class="card">
+      <div class="two-col-list">
+        <div>QRodEngine.QRodInputs.Title</div>
+        <div>QRodEngine.QRodInputs.UnitType</div>
+        <div>QRodEngine.QRodInputs.Depth</div>
+        <div>QRodEngine.QRodInputs.TargetRate</div>
+        <div>QRodEngine.QRodInputs.StrokeLength</div>
+        <div>QRodEngine.QRodInputs.PumpDiameter</div>
+        <div>QRodEngine.QRodInputs.TubingID / TubingOD / TubingKey</div>
+        <div>QRodEngine.QRodInputs.AnchoredTubing</div>
+        <div>QRodEngine.QRodInputs.RodType / RodNumber / RodGrade</div>
+        <div>QRodEngine.QRodInputs.FiberglassSizeIndex / Percent</div>
+        <div>QRodEngine.QRodInputs.SteelSizeIndex / StrokeRate</div>
+        <div>QRodEngine.QRodSettings.PumpEfficiency / FluidSpGrav</div>
+        <div>QRodEngine.QRodSettings.UnitEfficiency / DampingFactor</div>
+        <div>QRodEngine.QRodSettings.NTimeSteps / dXMax / MinElements</div>
+        <div>QRodEngine.QRodSettings.TubingPressure / CasingPressure</div>
+        <div>QRodEngine.QRodSettings.SinkerWeight / PumpInletPressure</div>
+        <div>QRodEngine.QRodSettings.ProductivityIndex / ReservoirPressure</div>
+        <div>m_pDataObjRequiredSinkerBarWeight / Length</div>
+        <div>m_pDataObjRecommendedSinkerBarWeight / Length</div>
+        <div>m_pDataObjPumpDisplacement / Slippage</div>
+        <div>m_pDataObjPressureDifferential / TubingFluidGradient</div>
+        <div>m_pDataObjMax/MinFiberglassLoadResultsData</div>
+        <div>m_pDataObjMax/MinFiberglassStressResultsData</div>
+        <div>PPRLPlotData / MPRLPlotData / FoPlotData / KrPlotData / KtPlotData</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVENANCE -->
+  <section id="provenance">
+    <h2>15. Verification Matrix &amp; Provenance</h2>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Status</th><th>Source / Address</th></tr></thead>
+          <tbody>
+            <tr><td>Patterson Pump Slippage</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x46dba0; consts 0x644700–0x644718; dlg_slip.png</td></tr>
+            <tr><td>Fluid Specific Gravity</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x40c339 / 0x40c78c; 0x644670, 0x644678, 0x63a3d0</td></tr>
+            <tr><td>Sinker Bar Calculator</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x46dc10 &amp; 0x46dce0; 0x644a80–0x644ab8; dlg_sinker.png</td></tr>
+            <tr><td>Modified Goodman Loading</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x46aca0; K/C/D/E + FG (0x645068–0x645080)</td></tr>
+            <tr><td>API Gearbox &amp; Beam Ratings</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x46aff0 (0x644720), 0x46af00 (0x644778)</td></tr>
+            <tr><td>52-Entry Tubing Table</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x63a470 (52 × 3 doubles) + live ComboBox</td></tr>
+            <tr><td>Steel &amp; Fiberglass Rod Tables</td><td><span class="badge b-bin">Binary Verified</span></td><td class="mono">0x644e30–0x644f28, 0x6450d8, 0x6450e0</td></tr>
+            <tr><td>Unit Motion Fourier Block</td><td><span class="badge b-bin">Binary Block</span></td><td class="mono">0x644f30–0x645060 (exact mapping pending)</td></tr>
+            <tr><td>Pump Displacement &amp; Stretch</td><td><span class="badge b-live">Live Verified</span></td><td class="mono">0x6447f0 (0.1484); main2.png, main_fg.png</td></tr>
+            <tr><td>Damped Wave PDE &amp; Stencil</td><td><span class="badge b-conc">Conceptual / Help</span></td><td class="mono">Embedded CHM help (17 topics)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Extracted from <code>C:\Users\GAMAL\Desktop\VERSION\QRod.exe</code> (Echometer QRod 3.0.11.0, built Nov 21, 2012). All calculators run locally in your browser with no external dependencies.
+  </footer>
+</main>
+
+<script>
+// Exact 52-entry tubing table extracted from QRod.exe .rdata @ 0x63a470
+const TUBING = [
+  [1.050,1.14,0.824],[1.050,1.20,0.824],
+  [1.315,1.70,1.049],[1.315,1.72,1.049],[1.315,1.80,1.049],[1.315,2.25,0.957],
+  [1.660,2.10,1.410],[1.660,2.30,1.380],[1.660,2.33,1.380],[1.660,2.40,1.380],[1.660,3.02,1.278],
+  [1.900,2.40,1.650],[1.900,2.75,1.610],[1.900,2.76,1.610],[1.900,2.90,1.610],[1.900,3.64,1.500],
+  [2.063,3.25,1.751],
+  [2.375,4.00,2.041],[2.375,4.60,1.995],[2.375,4.70,1.995],[2.375,5.30,1.939],[2.375,5.80,1.867],[2.375,5.95,1.867],[2.375,6.20,1.853],[2.375,7.70,1.703],
+  [2.875,6.40,2.441],[2.875,6.50,2.441],[2.875,7.90,2.323],[2.875,8.60,2.259],[2.875,8.70,2.259],[2.875,9.50,2.195],[2.875,10.70,2.091],[2.875,11.00,2.065],
+  [3.500,7.70,3.068],[3.500,9.20,2.992],[3.500,9.30,2.992],[3.500,10.20,2.922],[3.500,10.30,2.922],[3.500,12.70,2.750],[3.500,12.80,2.764],[3.500,12.95,2.750],[3.500,15.80,2.548],[3.500,16.70,2.480],
+  [4.000,9.50,3.548],[4.000,11.00,3.476],[4.000,11.60,3.428],[4.000,13.40,3.340],
+  [4.500,12.60,3.958],[4.500,12.75,3.958],[4.500,13.50,3.920],[4.500,15.50,3.826],[4.500,19.20,3.640]
+];
+
+function renderTubing(filter='') {
+  const q = filter.trim().toLowerCase();
+  const tbody = document.getElementById('tbg-body');
+  let html = '';
+  TUBING.forEach(([od, wt, id], i) => {
+    const label = `${od.toFixed(3)}" (${wt.toFixed(2)} lb/ft) ${id.toFixed(3)}" ID`;
+    if (q && !label.toLowerCase().includes(q) && !String(i).includes(q)) return;
+    const area = Math.PI / 4 * (od*od - id*id);
+    const mark = i === 25 ? ' <span class="badge b-live">Default</span>' : '';
+    html += `<tr><td class="num">${i}</td><td class="num">${od.toFixed(3)}</td><td class="num">${wt.toFixed(2)}</td><td class="num">${id.toFixed(3)}</td><td class="num">${area.toFixed(3)}</td><td class="mono">${label}${mark}</td></tr>`;
+  });
+  tbody.innerHTML = html;
+}
+function filterTubing() { renderTubing(document.getElementById('tbg-search').value); }
+
+// 1. Patterson Slippage Calculator
+function calcSlip() {
+  const D = +document.getElementById('sl-D').value;
+  const H = +document.getElementById('sl-H').value;
+  const Pt = +document.getElementById('sl-Pt').value;
+  const Pi = +document.getElementById('sl-Pi').value;
+  const SPM = +document.getElementById('sl-SPM').value;
+  const Q = +document.getElementById('sl-Q').value;
+  const SG = +document.getElementById('sl-SG').value;
+  const C = +document.getElementById('sl-C').value;
+  const mu = +document.getElementById('sl-mu').value;
+  const L = +document.getElementById('sl-L').value;
+
+  const grad = SG * 0.433333;
+  const dP = grad * H + Pt - Pi;
+  const slip = (0.14 * SPM + 1) * 453 * D * dP * Math.pow(C, 1.52) / (L * mu);
+  const pct = Q > 0 ? (slip / Q) * 100 : 0;
+  const eff = 100 - pct;
+
+  document.getElementById('sl-out-slip').textContent = slip.toFixed(2);
+  document.getElementById('sl-out-eff').textContent = eff.toFixed(2);
+  document.getElementById('sl-out-pct').textContent = pct.toFixed(2);
+  document.getElementById('sl-out-dp').textContent = dP.toFixed(2);
+  document.getElementById('sl-out-grad').textContent = grad.toFixed(6);
+
+  // SVG plot C from 0.003 to 0.012
+  const svg = document.getElementById('sl-chart');
+  const W=420, Ht=155, padL=44, padR=14, padT=14, padB=28;
+  const cMin=0.003, cMax=0.012;
+  const pts = [];
+  let maxY = 10;
+  for (let i=0; i<=60; i++) {
+    const c = cMin + (cMax - cMin) * (i/60);
+    const s = (0.14 * SPM + 1) * 453 * D * dP * Math.pow(c, 1.52) / (L * mu);
+    pts.push([c, s]);
+    if (s > maxY) maxY = s;
+  }
+  maxY = Math.ceil(maxY / 20) * 20;
+  const sx = c => padL + (c - cMin) / (cMax - cMin) * (W - padL - padR);
+  const sy = y => padT + (1 - y / maxY) * (Ht - padT - padB);
+  const d = pts.map((p,i) => (i?'L':'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' ');
+  const cx = sx(Math.max(cMin, Math.min(cMax, C)));
+  const cy = sy(Math.max(0, Math.min(maxY, slip)));
+  let grid = '';
+  for (let i=0; i<=4; i++) {
+    const yv = maxY * i / 4;
+    grid += `<line x1="${padL}" y1="${sy(yv)}" x2="${W-padR}" y2="${sy(yv)}" stroke="#1e293b" stroke-width="1"/>`;
+    grid += `<text x="${padL-6}" y="${sy(yv)+3}" fill="#64748b" font-size="9" text-anchor="end">${Math.round(yv)}</text>`;
+  }
+  [0.004,0.006,0.008,0.010,0.012].forEach(cv => {
+    grid += `<line x1="${sx(cv)}" y1="${padT}" x2="${sx(cv)}" y2="${Ht-padB}" stroke="#1e293b" stroke-width="1"/>`;
+    grid += `<text x="${sx(cv)}" y="${Ht-padB+12}" fill="#64748b" font-size="9" text-anchor="middle">${cv.toFixed(3)}</text>`;
+  });
+  svg.innerHTML = `${grid}
+    <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <line x1="${padL}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#f87171" stroke-dasharray="3,2"/>
+    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${Ht-padB}" stroke="#f87171" stroke-dasharray="3,2"/>
+    <circle cx="${cx}" cy="${cy}" r="3.5" fill="#f87171"/>
+    <text x="${W/2}" y="${Ht-4}" fill="#94a3b8" font-size="9.5" text-anchor="middle">Clearance C (in)</text>
+    <text x="12" y="${Ht/2}" fill="#94a3b8" font-size="9.5" text-anchor="middle" transform="rotate(-90 12 ${Ht/2})">Slippage (BBL/D)</text>`;
+}
+function resetSlip() {
+  document.getElementById('sl-D').value = '1.500';
+  document.getElementById('sl-H').value = '5000';
+  document.getElementById('sl-Pt').value = '80';
+  document.getElementById('sl-Pi').value = '50';
+  document.getElementById('sl-SPM').value = '8.3';
+  document.getElementById('sl-Q').value = '180.37';
+  document.getElementById('sl-SG').value = '1.00';
+  document.getElementById('sl-C').value = '0.006';
+  document.getElementById('sl-mu').value = '0.76';
+  document.getElementById('sl-L').value = '48';
+  calcSlip();
+}
+
+// 2. Fluid SG Calculator
+function calcSG() {
+  const api = +document.getElementById('sg-api').value;
+  const wc = +document.getElementById('sg-wc').value;
+  const wsg = +document.getElementById('sg-wsg').value;
+  const oil = 141.5 / (131.5 + api);
+  const mix = oil * (1 - wc/100) + wsg * (wc/100);
+  document.getElementById('sg-out-oil').textContent = oil.toFixed(4);
+  document.getElementById('sg-out-mix').textContent = mix.toFixed(4);
+}
+
+// 3. Sinker Bar Calculator
+function calcSinker() {
+  const D = +document.getElementById('sk-D').value;
+  const H = +document.getElementById('sk-H').value;
+  const SG = +document.getElementById('sk-SG').value;
+  const d = +document.getElementById('sk-d').value;
+  const f = D <= 2.0 ? (0.2575 * D + 0.0284) : (0.1016*D*D*D - 0.5698*D*D + 1.2631*D - 0.5277);
+  const wr = f * H * SG * 0.433333;
+  const wbuoy = 2.6711 * d * d * (1 - 0.127 * SG);
+  const lr = wr / wbuoy;
+  const lc = 25 * Math.ceil(lr / 25);
+  const wc = lc * wbuoy;
+  document.getElementById('sk-out-f').textContent = f.toFixed(5);
+  document.getElementById('sk-out-wr').textContent = wr.toFixed(1);
+  document.getElementById('sk-out-lr').textContent = Math.round(lr);
+  document.getElementById('sk-out-lc').textContent = lc;
+  document.getElementById('sk-out-wc').textContent = wc.toFixed(1);
+}
+function resetSinker() {
+  document.getElementById('sk-D').value = '1.500';
+  document.getElementById('sk-H').value = '5000';
+  document.getElementById('sk-SG').value = '1.00';
+  document.getElementById('sk-d').value = '1.500';
+  calcSinker();
+}
+
+// 4. Modified Goodman Loading Calculator
+function calcGoodman() {
+  const g = document.getElementById('gm-grade').value;
+  const smax = +document.getElementById('gm-smax').value;
+  const smin = +document.getElementById('gm-smin').value;
+  let allow = 0;
+  if (g === 'FG') allow = smin >= 100 ? 3145 * Math.pow(smin, 0.234) : NaN;
+  else if (g === 'E') allow = 50000;
+  else {
+    const T = g === 'K' ? 85000 : g === 'C' ? 90000 : 115000;
+    allow = 0.25 * T + 0.5625 * smin;
+  }
+  const load = (smax / allow) * 100;
+  document.getElementById('gm-out-allow').textContent = Number.isFinite(allow) ? Math.round(allow).toLocaleString() : 'min<100';
+  document.getElementById('gm-out-load').textContent = Number.isFinite(load) ? load.toFixed(1) : '—';
+  const kpi = document.getElementById('gm-kpi-load');
+  kpi.className = 'kpi ' + (!Number.isFinite(load) ? 'bad' : load <= 85 ? 'ok' : load <= 100 ? 'warn' : 'bad');
+}
+function presetGoodman(p) {
+  if (p === 'steel76') { document.getElementById('gm-grade').value='D'; document.getElementById('gm-smax').value=24735; document.getElementById('gm-smin').value=9675; }
+  if (p === 'fg') { document.getElementById('gm-grade').value='FG'; document.getElementById('gm-smax').value=11583; document.getElementById('gm-smin').value=3230; }
+  if (p === 'steel66') { document.getElementById('gm-grade').value='D'; document.getElementById('gm-smax').value=29993; document.getElementById('gm-smin').value=10897; }
+  calcGoodman();
+}
+
+// 5. Pump & Rod Mechanics Calculator
+function calcMech() {
+  const D = +document.getElementById('mc-D').value;
+  const S = +document.getElementById('mc-S').value;
+  const Sp = +document.getElementById('mc-Sp').value;
+  const SPM = +document.getElementById('mc-SPM').value;
+  const eff = +document.getElementById('mc-eff').value;
+  const Fo = +document.getElementById('mc-Fo').value;
+  const Kr = +document.getElementById('mc-Kr').value;
+  const Kt = +document.getElementById('mc-Kt').value;
+  const SV = +document.getElementById('mc-SV').value;
+
+  const Ap = Math.PI / 4 * D * D;
+  const Q100 = 0.1484 * Ap * Sp * SPM;
+  const Qeff = Q100 * (eff / 100);
+  const ds = Fo / Kr;
+  const dt = Fo / Kt;
+  const frac = ds / S;
+  const ot = Sp - S + ds + dt;
+
+  document.getElementById('mc-out-Ap').textContent = Ap.toFixed(4);
+  document.getElementById('mc-out-Q100').textContent = Q100.toFixed(1);
+  document.getElementById('mc-out-Qeff').textContent = Qeff.toFixed(1);
+  document.getElementById('mc-out-ds').textContent = ds.toFixed(2);
+  document.getElementById('mc-out-dt').textContent = dt.toFixed(2);
+  document.getElementById('mc-out-frac').textContent = frac.toFixed(3);
+  document.getElementById('mc-out-TV').textContent = Math.round(SV + Fo).toLocaleString();
+  document.getElementById('mc-out-ot').textContent = ot.toFixed(2);
+}
+
+// Bind listeners
+document.querySelectorAll('#slippage input').forEach(el => el.addEventListener('input', calcSlip));
+document.querySelectorAll('#fluid-sg input').forEach(el => el.addEventListener('input', calcSG));
+document.querySelectorAll('#sinker input').forEach(el => el.addEventListener('input', calcSinker));
+document.querySelectorAll('#goodman input, #goodman select').forEach(el => el.addEventListener('input', calcGoodman));
+document.querySelectorAll('#mechanics input').forEach(el => el.addEventListener('input', calcMech));
+
+// Init
+renderTubing();
+calcSlip();
+calcSG();
+calcSinker();
+calcGoodman();
+calcMech();
+</script>
+</body>
+</html>
